@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IG img — сжатие фото прямо в браузере</title>
+<meta name="description" content="Бесплатное сжатие фото без загрузки на сервер: JPG, PNG, WebP, AVIF, HEIC. Без лимитов, без аккаунтов, работает офлайн.">
+<meta name="theme-color" content="#4F46E5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IG img">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="top"><a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#2D7BFF"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g class="fr" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 27v-9h9"/><path d="M46 27v-9h-9"/><path d="M18 37v9h9"/><path d="M46 37v9h-9"/></g><rect x="28" y="28" width="8" height="8" rx="2" fill="#fff"/></svg><b>IG img</b></a><span class="tag">Фото не покидают ваше устройство</span><span class="sp"></span>
+<button id="btnInstall" class="btn ghost" hidden>Установить приложение</button></header>
+<main id="main">
+<section id="hero" class="drop" tabindex="0" role="button" aria-label="Зона загрузки: выбрать фото или перетащить сюда">
+ <div class="dz-ic"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#2D7BFF"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg2)"/><g class="fr" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 27v-9h9"/><path d="M46 27v-9h-9"/><path d="M18 37v9h9"/><path d="M46 37v9h-9"/></g><rect x="28" y="28" width="8" height="8" rx="2" fill="#fff"/></svg></div>
+ <h1>Перетащите фото или папку сюда</h1>
+ <p>JPG, PNG, WebP, AVIF, HEIC, GIF, BMP, TIFF, SVG · Ctrl+V — вставить из буфера</p>
+ <div class="row"><button class="btn pri" data-pick="files">Выбрать фото</button><button class="btn" data-pick="dir">Выбрать папку</button></div>
+ <ul class="facts"><li>Всё считается в браузере</li><li>Без лимитов на число и вес</li><li>Бесплатно, без аккаунтов</li></ul>
+</section>
+<details id="panel" class="panel" open><summary>Настройки</summary><div class="sg">
+ <fieldset class="modes"><legend>Режим сжатия</legend>
+  <label class="mode"><input type="radio" name="mode" value="lossless"><span><b>Без потерь</b><small>Пиксели идентичны. JPEG: перекодирование mozjpeg</small></span></label>
+  <label class="mode"><input type="radio" name="mode" value="visual"><span><b>Визуально без потерь</b><small>Максимум сжатия, различий не видно глазом</small></span></label></fieldset>
+ <label class="f wide">Цель сжатия <output id="oPct"></output><input type="range" id="pct" min="5" max="100" step="5"></label>
+ <label class="f">Формат<select id="fmt"><option value="auto">Авто (как исходный)</option><option value="best">Лучший (минимальный)</option><option value="webp">WebP</option><option value="avif">AVIF</option><option value="jpeg">JPEG</option><option value="png">PNG</option></select></label>
+ <label class="f">Макс. сторона, px<input type="number" id="maxSide" min="0" placeholder="Не менять"></label>
+ <label class="f chk"><input type="checkbox" id="meta"><span>Оставить метаданные (EXIF). ICC-профиль сохраняется всегда</span></label>
+ <label class="f">Шаблон имени<input id="tpl" placeholder="{имя}_{номер}" spellcheck="false"></label>
+ <label class="f">Начальный номер<input type="number" id="start" min="0"></label>
+ <label class="f">Цифр в номере<input type="number" id="pad" min="1" max="8"></label>
+ <label class="f">Имя ZIP<input id="zipName" spellcheck="false"></label>
+ <label class="f chk"><input type="checkbox" id="flat"><span>Сплющить папки в ZIP</span></label>
+ <div class="f wide presets"><span>Пресеты</span><select id="preset" aria-label="Пресеты"></select><button class="btn sm" id="pApply">Применить</button><button class="btn sm" id="pSave">Сохранить текущие</button><button class="btn sm" id="pDel">Удалить</button><button class="btn sm" id="sExp">Экспорт</button><button class="btn sm" id="sImp">Импорт</button></div>
+ <div class="f wide presets" id="acc"><span>Доступ</span><button class="btn sm" id="aChg">Сменить код</button><button class="btn sm" id="aOut">Выйти</button><button class="btn sm" id="aForgot">Забыл код</button></div>
+</div></details>
+<section id="work" hidden>
+ <div id="sum" class="sum"></div>
+ <div class="tools"><label class="all"><input type="checkbox" id="selAll"><span>Выбрать все</span></label><button class="btn sm" id="btnRetry" hidden>Повторить все ошибки</button><button class="btn sm" id="btnDelErr" hidden>Удалить все ошибки</button><select id="flt" aria-label="Показать"><option value="">Показать: все</option><option value="done">Готовые</option><option value="queued">В очереди</option><option value="error">С ошибками</option></select><span class="sp"></span><button class="btn sm" id="btnClear">Очистить всё</button></div>
+ <div id="bulk" class="tools bulk" hidden role="group" aria-label="Действия с выбранными"><b id="bN"></b>
+  <label>Сжатие <input type="range" id="bPct" min="5" max="100" step="5" value="100"> <output id="bO">общее</output></label>
+  <label>Формат <select id="bFmt"><option value="">как в настройках</option></select></label>
+  <button class="btn sm pri" id="bApply">Применить</button><button class="btn sm" id="bReset">Общие настройки</button><button class="btn sm" id="bDel">Удалить выбранные</button></div>
+ <div id="grid" class="grid"><button class="add" data-pick="files" aria-label="Добавить фото"><i>+</i><span>Добавить фото</span><small>или перетащите сюда · <u data-pick="dir">папку</u></small></button></div>
+</section></main>
+<footer id="bar" class="bar"><div class="pg" role="progressbar" aria-label="Прогресс обработки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pgi"></i></div><div class="bi"><div id="stat" class="stat">Добавьте фото</div><span class="sp"></span>
+ <button class="btn" id="dlDir" hidden>В папку</button><button class="btn" id="shAll" hidden>В Фото / Поделиться</button><button class="btn" id="dlSel" hidden>Скачать выбранные</button><button class="btn pri" id="dlAll" disabled>Скачать всё</button></div></footer>
+<div id="ov" class="ov" hidden>Отпустите, чтобы добавить</div>
+<dialog id="cmp" aria-label="Сравнение до и после"><div class="ch"><button class="btn sm" id="cPrev" aria-label="Предыдущее фото">‹</button><button class="btn sm" id="cNext" aria-label="Следующее фото">›</button><div id="cInfo" class="ci"></div><span class="sp"></span><button class="btn sm" id="zo" aria-label="Отдалить">−</button><button class="btn sm" id="zi" aria-label="Приблизить">+</button><button class="btn sm" id="zr">Сбросить</button><button class="btn sm pri" id="cx">Закрыть</button></div>
+ <div id="stage" class="stage"><div id="zoom" class="zoom"><img id="bf" alt="До"><img id="af" alt="После"></div><div id="hd" class="hd" role="slider" aria-label="Граница до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div><span class="lb l">До</span><span class="lb r">После</span><div id="cNote" class="cn" hidden>Оригинал этого формата браузер не показывает</div></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<input type="file" id="fFiles" multiple accept="image/*,.heic,.heif,.avif,.tif,.tiff,.bmp,.svg" hidden>
+<input type="file" id="fDir" webkitdirectory multiple hidden>
+<input type="file" id="fRep" accept="image/*,.heic,.heif,.avif,.tif,.tiff,.bmp,.svg" hidden>
+<input type="file" id="fImp" accept="application/json,.json" hidden>
+<div id="lock" class="lock"><div id="lbox" class="lbox" hidden><b class="lkb">IG img</b><h2 id="lT"></h2><p id="lS"></p><div id="cells" class="cells" role="group" aria-label="Код из 5 цифр"></div><div id="lMsg" class="lmsg" role="alert"></div><label id="lRem" class="rem"><input type="checkbox" id="lChk" checked><span>Запомнить меня на этом устройстве</span></label><div class="lacts"><button class="lnk" id="lForgot" type="button">Забыл код</button><button class="lnk" id="lCancel" type="button">Отмена</button></div></div></div>
+<script type="module" src="js/app.js"></script>
+</body></html>

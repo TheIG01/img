@@ -92,7 +92,24 @@ for (const [mode, fmt, pct] of CONFIGS) {
     document.querySelector('#panel').dispatchEvent(new Event('input'));
   }, [mode, fmt, pct]);
   await page.setInputFiles('#fFiles', files);
-  await page.waitForFunction(n => document.querySelectorAll('.card').length >= n, files.length, { timeout: 120000 });
+  try {
+    await page.waitForFunction(n => document.querySelectorAll('.card').length >= n, files.length, { timeout: 120000 });
+  } catch (e) {
+    // Вместо немого таймаута печатаем, что было на странице: по этому отчёту видно причину
+    const d = await page.evaluate(() => ({
+      stat: document.querySelector('#stat')?.textContent,
+      block: document.querySelector('#igBlock')?.textContent || '',
+      cards: document.querySelectorAll('.card').length,
+      text: document.body.innerText.slice(0, 400),
+    })).catch(() => ({ stat: 'страница недоступна' }));
+    console.error(`[${browserName}] ${key}: карточки не появились за 2 минуты (${d.cards ?? 0} из ${files.length}).`);
+    console.error('Строка состояния:', d.stat, '| Блок «браузер не подходит»:', d.block || 'нет');
+    console.error('Текст страницы:', d.text);
+    console.error('Ошибки до этого момента:\n- ' + (problems.join('\n- ') || 'нет'));
+    await browser.close();
+    server.close();
+    process.exit(1);
+  }
   await page.waitForTimeout(1500);
   await page.waitForFunction(() => !document.querySelector('.card.busy'), null, { timeout: 240000 });
   result[key] = await page.evaluate(measure);

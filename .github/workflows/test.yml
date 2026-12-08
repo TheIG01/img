@@ -1,0 +1,23 @@
+name: Проверка
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    # WebKit — приближение к Safari: его падение не считается ошибкой сборки, но видно в отчёте
+    continue-on-error: ${{ matrix.browser == 'webkit' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Версия кэша актуальна
+        run: node tools/build.mjs --check
+      - name: Установка тестов
+        working-directory: tests
+        run: npm install && npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Прогон сжатия
+        run: node tests/run.mjs --browser=${{ matrix.browser }}

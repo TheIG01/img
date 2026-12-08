@@ -1,0 +1,639 @@
+{
+ "visual/auto/100": {
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 19874,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9724
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 56768,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9872
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 52062,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.8626
+  },
+  "graphic.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 124,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9106
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "png",
+   "size": 124,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9106
+  },
+  "icc.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 16574,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9906
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 119,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.5009
+  },
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 36626,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9912
+  }
+ },
+ "visual/best/100": {
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 17545,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9859
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 45011,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9894
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 36626,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9912
+  },
+  "graphic.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 124,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9106
+  },
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
+  "icc.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12151,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9879
+  },
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 119,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.5009
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "avif",
+   "size": 29824,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9804
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "png",
+   "size": 124,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9106
+  }
+ },
+ "visual/webp/50": {
+  "icc.jpg": {
+   "status": "done",
+   "ext": "webp",
+   "size": 16128,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9857
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 2018,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 36626,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9912
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 21123,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 34316,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.979
+  },
+  "graphic.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 1766,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9982
+  },
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "webp",
+   "size": 56312,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9847
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "webp",
+   "size": 2346,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9992
+  }
+ },
+ "visual/avif/50": {
+  "icc.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12151,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9879
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 45011,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9894
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "avif",
+   "size": 1728,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.946
+  },
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "graphic.png": {
+   "status": "done",
+   "ext": "avif",
+   "size": 1559,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9996
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 43250,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 1559,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9996
+  },
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 17545,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9859
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "avif",
+   "size": 29824,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9804
+  }
+ },
+ "visual/png/60": {
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "png",
+   "size": 124,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9106
+  },
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 60369,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 21123,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "graphic.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 124,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9106
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 52062,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.8626
+  },
+  "icc.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 16835,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 119,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.5009
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 43250,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  }
+ },
+ "lossless/auto/100": {
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
+  "graphic.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 1733,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 57114,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 43250,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 19645,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 188776,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 648,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "png",
+   "size": 1746,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "icc.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 15639,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  }
+ },
+ "lossless/best/100": {
+  "alpha.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 572,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 187820,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "icc.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 15639,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "webp",
+   "size": 684,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "graphic.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 684,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 19645,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 43250,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 57114,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  }
+ }
+}

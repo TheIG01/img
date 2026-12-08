@@ -86,7 +86,7 @@ export async function pump() {
         if (solo && bs.length) break;
         const id = st.order.find(i => {
           const x = items.get(i);
-          return x.status === 'queued' && (solo ? x.mem : !bs.length || ld + x.size <= BUD);
+          return x.status === 'queued' && !x.wait && (solo ? x.mem : !bs.length || ld + x.size <= BUD);
         });
         if (!id) break;
         const it = items.get(id);

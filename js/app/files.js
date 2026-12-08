@@ -22,6 +22,7 @@ export async function addFiles(list) {
         path,
         size: file.size,
         status: 'queued',
+        wait: true, // оригинал ещё пишется в хранилище: очередь такой файл пока не берёт
         customPct: null,
         customName: null,
         ext: extOf(file.name),
@@ -31,6 +32,7 @@ export async function addFiles(list) {
     view();
     try {
       await DB.put('blobs', file, id + ':o');
+      delete it.wait;
       await save(it);
     } catch (e) {
       console.error('Не удалось сохранить файл в хранилище:', e ? e.name + ': ' + e.message : 'причина не указана');

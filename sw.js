@@ -1,7 +1,7 @@
 // Service Worker: кэш-первый, работает офлайн.
 // Блок между build:start и build:end создаёт tools/build.mjs (версия по хешу файлов).
 /* build:start — генерируется tools/build.mjs, руками не править */
-const V = 'igimg-8777b1fdbb';
+const V = 'igimg-1e15062046';
 const CORE = [
   "css/style.css",
   "icons/apple-touch-icon.png",

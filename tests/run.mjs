@@ -38,7 +38,7 @@ const url = `http://127.0.0.1:${server.address().port}/index.html`;
 // Выполняется в странице: SSIM по яркости между оригиналом и результатом (8×8 блоки)
 const measure = async () => {
   const db = await new Promise(r => { const q = indexedDB.open('igimg'); q.onsuccess = () => r(q.result); });
-  const get = (s, k) => new Promise(r => { const g = db.transaction(s).objectStore(s).get(k); g.onsuccess = () => r(g.result); });
+  const get = (s, k) => new Promise(r => { const g = db.transaction(s).objectStore(s).get(k); g.onsuccess = () => r(g.result && g.result.__ab ? new Blob([g.result.__ab], { type: g.result.__t }) : g.result); });
   const all = s => new Promise(r => { const g = db.transaction(s).objectStore(s).getAll(); g.onsuccess = () => r(g.result); });
   const luma = async blob => {
     const bm = await createImageBitmap(blob), c = new OffscreenCanvas(bm.width, bm.height);

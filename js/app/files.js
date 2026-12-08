@@ -30,15 +30,10 @@ export async function addFiles(list) {
     st.order.push(id);
     view();
     try {
-      try {
-        await DB.put('blobs', file, id + ':o');
-      } catch (e1) {
-        // Часть браузеров (WebKit) не умеет класть в хранилище файл, привязанный к диску: пробуем обычную копию в памяти
-        await DB.put('blobs', new Blob([await file.arrayBuffer()], {type: file.type}), id + ':o');
-      }
+      await DB.put('blobs', file, id + ':o');
       await save(it);
     } catch (e) {
-      console.error('Не удалось сохранить файл в хранилище:', e && (e.name + ': ' + e.message));
+      console.error('Не удалось сохранить файл в хранилище:', e ? e.name + ': ' + e.message : 'причина не указана');
       items.delete(id);
       st.order.pop();
       toast('Не хватает места в хранилище браузера');

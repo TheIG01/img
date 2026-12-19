@@ -74,11 +74,14 @@ export function toUI() {
 }
 
 // Простые уровни сжатия: настройки и подсветка активного.
+// Кнопки уровней сбрасывают уменьшение размера и потолки веса: иначе старый набор (например «до 2000 px»)
+// молча портил длинные страницы, и кнопки казались неработающими.
+const NOLIM = {rs: 'side', maxSide: 0, capKb: 0, capTotalMb: 0};
 const LVL = {
-  max: {mode: 'visual', pct: 100, strict: 0},
-  mid: {mode: 'visual', pct: 50, strict: 1},
-  page: {mode: 'visual', pct: 100, strict: 2},
-  lossless: {mode: 'lossless'},
+  max: {mode: 'visual', pct: 100, strict: 0, ...NOLIM},
+  mid: {mode: 'visual', pct: 50, strict: 1, ...NOLIM},
+  page: {mode: 'visual', pct: 100, strict: 2, fmt: 'auto', ...NOLIM},
+  lossless: {mode: 'lossless', ...NOLIM},
 };
 
 const lvlOf = () =>

@@ -8,7 +8,7 @@ import {requeue, toUI} from './settings.js';
 const BASE = {mode: 'visual', pct: 100, fmt: 'auto', meta: false, compat: false, noGps: false, baseline: false, rs: 'side', maxSide: 0, noUp: true, capKb: 0, capTotalMb: 0};
 
 export const BUILTIN = [
-  {name: 'Для сайта', note: 'WebP, до 2000 px', set: {fmt: 'webp', maxSide: 2000}},
+  {name: 'Для сайта', note: 'WebP, ширина до 2000 px', set: {fmt: 'webp', rs: 'box', rsW: 2000, rsH: 0}},
   {name: 'Для почты и форм', note: 'JPEG, до 1600 px, до 1 МБ', set: {fmt: 'jpeg', maxSide: 1600, capKb: 1024}},
   {name: 'Для мессенджеров', note: 'JPEG, до 1280 px, до 300 КБ', set: {fmt: 'jpeg', maxSide: 1280, capKb: 300}},
   {name: 'Для печати', note: 'Без потерь, размер и профиль цвета сохранены', set: {mode: 'lossless', meta: true}},

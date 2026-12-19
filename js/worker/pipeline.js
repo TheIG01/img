@@ -50,10 +50,10 @@ async function run(buf, o) {
   if (anim(u, kind)) return kept(kind, 'Анимация оставлена как есть: сжатие анимаций пока не поддерживается');
   checkSize(u, kind);
   // «Только совместимые форматы»: AVIF заменяем на WebP
-  const pickFmt = f => (o.compat && f === 'avif' ? 'webp' : f),
-    want = pickFmt(o.fmt === 'auto' ? AUTO[kind] : o.fmt),
-    meta = await readMeta(u, kind, strip, noGps);
-  const rs = o.rs || {side: o.maxSide || 0},
+  const pickFmt = f => (o.compat && f === 'avif' ? 'webp' : f);
+  let want = pickFmt(o.fmt === 'auto' ? AUTO[kind] : o.fmt);
+  const meta = await readMeta(u, kind, strip, noGps),
+    rs = o.rs || {side: o.maxSide || 0},
     rsOn = !!(rs.side || rs.pct || rs.w || rs.h);
   if (kind === 'png' && lossless && !rsOn && want === 'png') {
     const r = await oxi(pngClean(u, strip), 3);
@@ -74,7 +74,10 @@ async function run(buf, o) {
     H = img.height,
     lum = null,
     cls = null;
-  setTH(Math.max(W, H) > DS ? THS : THR);
+  // чёткость: 0 — обычная, 1 — высокая, 2 — максимальная (текст и мелкие детали не размываются)
+  const base_th = [THR, 0.992, 0.997][o.strict ?? 0],
+    big_th = Math.min(0.999, base_th + (THS - THR));
+  setTH(Math.max(W, H) > DS ? big_th : base_th, base_th);
   const lo = () => lum || (lum = refOf(img)),
     kindOf = () => cls || (cls = classify(img));
   const avifIcc = meta.icc && !isSrgb(meta.icc) ? meta.icc : null;
@@ -210,6 +213,13 @@ async function run(buf, o) {
   };
   // Тип картинки нужен только для «Лучшего формата» с потерями: фото не пробуем в PNG,
   // а графику (скриншоты, схемы, логотипы) не отдаём JPEG — на тексте он оставляет «шум».
+  // WebP и AVIF не умеют стороны больше 16383 px (длинные скриншоты страниц): берём JPEG или PNG
+  let fmtNote = null;
+  const tooBig = Math.max(W, H) > 16383;
+  if (tooBig && (want === 'webp' || want === 'avif')) {
+    want = alpha ? 'png' : 'jpeg';
+    fmtNote = 'Картинка слишком длинная для WebP/AVIF — сохранена как ' + (alpha ? 'PNG' : 'JPEG');
+  }
   const type = want === 'best' && !lossless ? kindOf() : null,
     gfx = /^(png|gif|bmp|tiff)$/.test(kind) && (!type || type.graphic),
     list =
@@ -217,12 +227,13 @@ async function run(buf, o) {
         ? lossless && kind === 'jpeg'
           ? ['jpeg']
           : [
-              'webp',
-              ...(W * H > 3.6e7 || o.compat ? [] : ['avif']),
+              ...(tooBig ? [] : ['webp']),
+              ...(W * H > 8e6 || tooBig || o.compat ? [] : ['avif']),
               ...(gfx || lossless ? ['png'] : []),
               ...(alpha || (lossless && kind !== 'jpeg') || (type && type.graphic) ? [] : ['jpeg']),
             ]
         : [want];
+  if (!list.length) list.push(alpha ? 'png' : 'jpeg');
   const pick = async () => {
     let b = null;
     for (const f of list) {
@@ -249,6 +260,7 @@ async function run(buf, o) {
   if (lossless && best.chk) best.identical = resized ? false : await best.chk();
   if (!resized && best.u8.length >= orig) return kept(kind, best.note);
   const out = {u8: best.u8, ext: best.ext, identical: !!best.identical, w: W, h: H, mp: W * H, gps: meta.gps};
+  if (fmtNote) out.note = fmtNote;
   if (cap) {
     out.cap = cap;
     out.capMiss = best.u8.length > cap;

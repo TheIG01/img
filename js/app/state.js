@@ -9,6 +9,7 @@ const DEF = {
   noGps: false,
   baseline: false,
   effort: 1,
+  strict: 0,
   maxSide: 0,
   rs: 'side',
   rsPct: 50,
@@ -44,6 +45,7 @@ export const san = o => {
   s.pct = Math.min(100, Math.max(5, Math.round(s.pct / 5) * 5 || DEF.pct));
   s.capKb = Math.max(0, Math.round(s.capKb) || 0);
   s.capTotalMb = Math.max(0, Math.round(s.capTotalMb * 10) / 10 || 0);
+  s.strict = Math.min(2, Math.max(0, Math.round(s.strict)));
   s.effort = Math.min(2, Math.max(0, Math.round(s.effort)));
   s.pad = Math.min(8, Math.max(1, s.pad | 0 || 1));
   return s;

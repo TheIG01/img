@@ -37,13 +37,14 @@ export const eff = it => ({
   noUp: !!st.settings.noUp,
   baseline: !!st.settings.baseline,
   effort: st.settings.effort,
+  strict: st.settings.strict,
   pct: it.customPct ?? st.settings.pct,
   cap: st.settings.mode === 'lossless' ? 0 : capOf(it),
 });
 
 export const sigOf = it => {
   const e = eff(it);
-  return JSON.stringify([e.mode, e.fmt, e.keep, e.compat, e.noGps, e.rs, e.noUp, e.baseline, e.effort, e.mode === 'lossless' ? 0 : e.pct, e.cap]);
+  return JSON.stringify([e.mode, e.fmt, e.keep, e.compat, e.noGps, e.rs, e.noUp, e.baseline, e.effort, e.strict, e.mode === 'lossless' ? 0 : e.pct, e.cap]);
 };
 
 export function toUI() {
@@ -63,6 +64,7 @@ export function toUI() {
   $('#noGps').checked = !!st.settings.noGps;
   $('#baseline').checked = !!st.settings.baseline;
   $('#effort').value = st.settings.effort;
+  $('#strict').value = st.settings.strict;
   $('#tpl').value = st.settings.tpl;
   $('#start').value = st.settings.start;
   $('#pad').value = st.settings.pad;
@@ -72,10 +74,25 @@ export function toUI() {
 }
 
 // Простые уровни сжатия: настройки и подсветка активного.
-const LVL = {max: {mode: 'visual', pct: 100}, mid: {mode: 'visual', pct: 50}, lossless: {mode: 'lossless'}};
+const LVL = {
+  max: {mode: 'visual', pct: 100, strict: 0},
+  mid: {mode: 'visual', pct: 50, strict: 1},
+  page: {mode: 'visual', pct: 100, strict: 2},
+  lossless: {mode: 'lossless'},
+};
 
 const lvlOf = () =>
-  st.settings.mode === 'lossless' ? 'lossless' : st.settings.pct >= 100 ? 'max' : st.settings.pct === 50 ? 'mid' : '';
+  st.settings.mode === 'lossless'
+    ? 'lossless'
+    : st.settings.pct >= 100
+      ? st.settings.strict === 2
+        ? 'page'
+        : st.settings.strict === 0
+          ? 'max'
+          : ''
+      : st.settings.pct === 50 && st.settings.strict === 1
+        ? 'mid'
+        : '';
 
 function lvlUI() {
   const cur = lvlOf();
@@ -122,6 +139,7 @@ function fromUI() {
     noGps: $('#noGps').checked,
     baseline: $('#baseline').checked,
     effort: +$('#effort').value,
+    strict: +$('#strict').value,
     rs: $('#rs').value,
     maxSide: Math.max(0, +$('#maxSide').value || 0),
     rsPct: Math.min(400, Math.max(1, Math.round(+$('#rsPct').value) || 50)),

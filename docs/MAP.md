@@ -38,7 +38,7 @@ IndexedDB `igimg`: хранилища meta (карточки), blobs (`id:o` о�
 - isobmff.js: readColr (ICC/nclx из контейнера HEIC/AVIF), iccFromNclx (Display P3), addIcc (вписывает ICC в готовый AVIF, правит размеры блоков, ipma и смещения iloc).
 - pixels.js: decodeAny (крупный JPEG ≥6 МП без профиля — через createImageBitmap, nativeJpeg), classify (фото/графика), hasAlpha, flat, luma, chroma, refOf, ssim, same.
 - quant.js: палитра PNG (median cut + дизеринг).
-- search.js: cap/floor — жёсткий потолок размера (pipeline при неудаче уменьшает картинку); метрика score = min(SSIM яркости, SSIM цвета + CD); двоичный поиск качества по SSIM (порог TH: THR 0.985, THS 0.99 для больших; setTH), проверка на полном размере, подгонка под целевой размер.
+- search.js: полосы (stripsOf) для картинок >3,2 МП, setTH(быстрый, итоговый); настройка strict (чёткость) → пороги в pipeline.js. cap/floor — жёсткий потолок размера (pipeline при неудаче уменьшает картинку); метрика score = min(SSIM яркости, SSIM цвета + CD); двоичный поиск качества по SSIM (порог TH: THR 0.985, THS 0.99 для больших; setTH), проверка на полном размере, подгонка под целевой размер.
 - dims.js: jpegComps, imageSize (размер по заголовку), checkSize (ошибка «слишком большое изображение», LIMIT_MP по устройству).
 - jtran.js: jtran(u, keepAll) — оптимизация JPEG без потери пикселей (перепаковка Хаффмана; baseline, один проход, иначе null). Ориентация: exifOf/orientOf/orientTiff в meta.js, jpegMeta(..., keepOrient).
 - svg.js: SVG через SVGO (vendor/svgo.js), запасной вариант — текстом.

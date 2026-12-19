@@ -2,9 +2,28 @@
 import {THR, DS} from './util.js';
 import {ssim, luma, chroma} from './pixels.js';
 
-let TH = THR; // текущий порог (для больших фото выше)
-const setTH = v => {
+let TH = THR, // порог быстрой проверки
+  TF = THR; // порог итоговой проверки на полном размере
+const setTH = (v, f = v) => {
   TH = v;
+  TF = f;
+};
+// Большие картинки (длинные скриншоты страниц) проверяем не уменьшенной копией, где текст не виден,
+// а набором полос в полном разрешении по всей высоте. Полосы — подмассивы без копирования.
+const SH = 64,
+  BUD = 3e6;
+const stripsOf = (w, h) => {
+  if (w * h <= 3.2e6 || h < SH * 2) return null;
+  const n = Math.max(2, Math.min(Math.floor(h / SH), Math.round(BUD / (w * SH)))),
+    ys = [];
+  for (let i = 0; i < n; i++) ys.push(Math.min(h - SH, Math.floor(((i + 0.5) * h) / n / 8) * 8));
+  return ys;
+};
+const strip = (l, w, h, H, y, sh) => {
+  const r = h / H,
+    cy = Math.floor(y * r),
+    ch = Math.max(8, Math.floor(sh * r));
+  return {d: l.subarray(cy * w, (cy + ch) * w), w, h: ch};
 };
 // быстрый поиск качества: SSIM на уменьшенной яркостной копии, затем проверка на полном размере
 const dc = new WeakMap(),
@@ -40,7 +59,28 @@ const CD = 0.012;
 const score = (ref, img, W, H, small) => {
   const y = luma(img.data),
     c = chroma(img),
-    pick = (l, w, h) => (small ? dn(l, w, h) : {d: l, w, h}),
+    ys = small ? stripsOf(W, H) : null;
+  if (ys) {
+    // среднее по полосам; худшая полоса тянет оценку вниз, чтобы пострадавший кусок страницы не потерялся
+    let sy = 0,
+      sc = 0,
+      mn = 1;
+    for (const t of ys) {
+      const s = ssim(ref.y.subarray(t * W, (t + SH) * W), y.subarray(t * W, (t + SH) * W), W, SH);
+      sy += s;
+      mn = Math.min(mn, s);
+      let m = 1;
+      for (const k of ['cb', 'cr']) {
+        const a = strip(ref.c[k], ref.c.w, ref.c.h, H, t, SH),
+          b = strip(c[k], c.w, c.h, H, t, SH);
+        m = Math.min(m, ssim(a.d, b.d, a.w, a.h));
+      }
+      sc += m;
+    }
+    sy = (sy / ys.length + mn) / 2;
+    return Math.min(sy, sc / ys.length + CD);
+  }
+  const pick = (l, w, h) => (small ? dn(l, w, h) : {d: l, w, h}),
     ya = pick(ref.y, W, H),
     yb = pick(y, W, H),
     sy = ssim(ya.d, yb.d, ya.w, ya.h);
@@ -55,6 +95,7 @@ const score = (ref, img, W, H, small) => {
 // ref — результат refOf(); dl — функция, возвращающая декодированное изображение (ImageData)
 const Q = (ref, u8, dl, W, H) => ({
   u8,
+  big: !!stripsOf(W, H),
   ss: async () => score(ref, await dl(), W, H, true),
   fs: async () => score(ref, await dl(), W, H, false),
 });
@@ -81,10 +122,10 @@ async function search(lo, hi, enc, goal, g, st, cap = 0, floor = lo) {
     else a = m;
   }
   let q = b;
-  for (let t = 0; t < 3 && q < hi; t++) {
+  for (let t = 0; t < 5 && q < hi; t++) {
     const r = await get(q);
-    if (r.f == null) r.f = TH === THR && r.s != null ? r.s : await r.fs();
-    if (r.f >= THR) break;
+    if (r.f == null) r.f = TH === TF && r.s != null && !r.big ? r.s : await r.fs();
+    if (r.f >= TF) break;
     q = Math.min(hi, q + st);
   }
   if (goal && (await get(q)).u8.length <= goal) {

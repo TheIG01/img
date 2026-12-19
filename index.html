@@ -30,7 +30,10 @@
  <div class="f wide"><span>Насколько сжимать</span><div id="lvl" class="quick lvl" role="group" aria-label="Насколько сжимать">
   <button type="button" class="qp" data-lvl="max"><b>Максимум</b><small>Самый маленький файл, на вид без отличий</small></button>
   <button type="button" class="qp" data-lvl="mid"><b>Баланс</b><small>Файл меньше примерно вдвое, детали целы</small></button>
+  <button type="button" class="qp" data-lvl="page"><b>Страница сайта</b><small>Длинные скриншоты: текст чёткий, файл всё равно меньше</small></button>
   <button type="button" class="qp" data-lvl="lossless"><b>Без потерь</b><small>Пиксели те же, меняется только упаковка</small></button></div></div>
+ <label class="f wide">Формат на выходе<select id="fmt"><option value="auto">Как исходный: PNG → PNG, JPEG → JPEG, WebP → WebP</option><option value="webp">Всё в WebP</option><option value="jpeg">Всё в JPEG</option><option value="png">Всё в PNG</option><option value="avif">Всё в AVIF</option><option value="best">Самый маленький из возможных</option></select><small class="hint">Очень длинные страницы (больше 16 383 px) в WebP и AVIF не помещаются — они сохранятся как JPEG или PNG.</small></label>
+ <label class="f wide">Чёткость<select id="strict"><option value="0">Обычная — файл минимальный</option><option value="1">Высокая — мелкий текст читается</option><option value="2">Максимальная — для скриншотов страниц сайта</option></select><small class="hint">Чем выше чёткость, тем больше файл, но текст и мелкие детали не превращаются в пиксели.</small></label>
  <div class="f wide"><span>Или готовый набор</span><div id="quick" class="quick"></div></div>
 </div>
 <details id="adv" class="adv"><summary>Расширенные настройки</summary><div class="sg">
@@ -41,8 +44,7 @@
  <label class="f wide">Цель сжатия <output id="oPct"></output><input type="range" id="pct" min="5" max="100" step="5"><small class="hint">На сколько процентов уменьшить файл. «Максимум» — как можно меньше, пока глаз не видит разницы. Меньше процентов — больше деталей и больший файл. Если цель недостижима без заметной порчи, фото останется как есть.</small></label>
  <label class="f">Не больше, КБ на каждое фото<input type="number" id="capKb" min="0" inputmode="numeric" placeholder="Без ограничения"><small class="hint">Для форм с лимитом. Фото сожмётся сильнее и при необходимости уменьшится.</small></label>
  <label class="f">Не больше, МБ на все фото вместе<input type="number" id="capTotalMb" min="0" step="any" inputmode="decimal" placeholder="Без ограничения"><small class="hint">Общий вес делится между фото по их исходному размеру.</small></label>
- <label class="f">Формат<select id="fmt"><option value="auto">Авто (как исходный)</option><option value="best">Лучший (минимальный)</option><option value="webp">WebP</option><option value="avif">AVIF</option><option value="jpeg">JPEG</option><option value="png">PNG</option></select></label>
- <label class="f wide">Скорость WebP и AVIF <output id="oEffort"></output><input type="range" id="effort" min="0" max="2" step="1"></label>
+  <label class="f wide">Скорость WebP и AVIF <output id="oEffort"></output><input type="range" id="effort" min="0" max="2" step="1"></label>
  <label class="f chk"><input type="checkbox" id="baseline"><span>JPEG не прогрессивный (для старых программ и форм загрузки)</span></label>
  <label class="f chk"><input type="checkbox" id="compat"><span>Только JPEG, PNG и WebP. AVIF открывается не везде: старые программы и телефоны его не покажут</span></label>
  <label class="f chk"><input type="checkbox" id="meta"><span>Оставить метаданные (EXIF). ICC-профиль сохраняется всегда</span></label>

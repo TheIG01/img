@@ -53,7 +53,8 @@ function quant(img, n) {
     x.b.sort((p, q) => sum[p * 4 + c] / cnt[p] - sum[q * 4 + c] / cnt[q]);
     let acc = 0,
       m = 0;
-    for (; m < x.b.length - 1; m++) {
+    // правая половина не должна быть пустой: фон (почти белый) бывает больше половины пикселей
+    for (; m < x.b.length - 2; m++) {
       acc += cnt[x.b[m]];
       if (acc >= x.t / 2) break;
     }

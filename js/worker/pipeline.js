@@ -5,7 +5,8 @@ import {sniff, anim} from './format.js';
 import {isSrgb, readMeta, noGpsInPlace, jpegMeta, exifOf, orientOf, orientTiff, pngIcc, pngClean, webpAdd} from './meta.js';
 import {classify, decodeAny, hasAlpha, flat, refOf, same} from './pixels.js';
 import {quant} from './quant.js';
-import {search, Q, setTH} from './search.js';
+import {search, Q, setTH, sampleOf} from './search.js';
+import {refOf as refOf2} from './pixels.js';
 import {svg} from './svg.js';
 import {addIcc} from './isobmff.js';
 import {checkSize} from './dims.js';
@@ -122,6 +123,38 @@ async function run(buf, o) {
       }
       const lm = alpha ? refOf(f) : lo(),
         hi = Math.min(95, kind === 'jpeg' && meta.q ? Math.max(40, meta.q) : 95);
+      // Длинная страница: качество подбираем на образце из полос, а целиком кодируем один раз
+      const sm = !goal && !cap ? sampleOf(f) : null;
+      if (sm) {
+        const sref = refOf2(sm),
+          pr = sub =>
+            search(
+              25,
+              hi,
+              async q => {
+                const b = await je(sm, {quality: q, chroma_subsample: sub, progressive: !o.baseline});
+                const t = Q(sref, b, () => jd(ab(b)), sm.width, sm.height);
+                t.ss = t.fs;
+                return t;
+              },
+              0,
+              80,
+              3,
+              0,
+              5,
+            );
+        let sub = 2,
+          r = await pr(2);
+        if (kindOf().graphic) {
+          const r2 = await pr(1);
+          if (r2.u8.length < r.u8.length) {
+            r = r2;
+            sub = 1;
+          }
+        }
+        const b = await je(f, {quality: Math.min(hi, r.q + 1), chroma_subsample: sub, progressive: !o.baseline});
+        return {u8: jpegMeta(b, meta.icc, meta.tiff), ext: 'jpg'};
+      }
       // Для графики (текст, схемы, скриншоты) пробуем ещё и 4:4:4 — цвет на границах не размывается;
       // берём то, что получилось меньше при том же качестве по метрике.
       const tryJpeg = sub =>
@@ -153,6 +186,27 @@ async function run(buf, o) {
           meta.tiff,
         );
         return {u8: t, ext: 'webp', chk: async () => same(img, await wd(ab(t)))};
+      }
+      const sm = !goal && !cap ? sampleOf(img) : null;
+      if (sm) {
+        const sref = refOf2(sm),
+          r = await search(
+            25,
+            95,
+            async q => {
+              const b = await we(sm, {quality: q, method: WM[o.effort ?? 1]});
+              const t = Q(sref, b, () => wd(ab(b)), sm.width, sm.height);
+              t.ss = t.fs;
+              return t;
+            },
+            0,
+            78,
+            3,
+            0,
+            3,
+          );
+        const b = await we(img, {quality: Math.min(95, r.q + 1), method: WM[o.effort ?? 1]});
+        return {u8: webpAdd(b, meta.icc, meta.tiff), ext: 'webp'};
       }
       const r = await search(
         25,
@@ -194,6 +248,30 @@ async function run(buf, o) {
       const li = await pngIcc(await oxi(img, 2), meta.icc);
       if (lossless) return {u8: li, ext: 'png', identical: !resized};
       const NS = [8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256];
+      // Цель по размеру: если без потерь укладываемся — отдаём без потерь (как у JPEG/WebP: качество растёт до цели)
+      if (goal && li.length <= goal) return {u8: li, ext: 'png', identical: !resized};
+      // Длинную страницу не квантуем целиком на каждом шаге: палитру подбираем на образце из полос
+      const smp = !goal && !cap ? sampleOf(img) : null;
+      if (smp) {
+        const sr = refOf2(smp),
+          r = await search(
+            0,
+            NS.length - 1,
+            async i => {
+              const qi = quant(smp, NS[i]),
+                q = Q(sr, await oxi(qi, 2), async () => qi, smp.width, smp.height);
+              q.ss = q.fs;
+              return q;
+            },
+            0,
+            5,
+            1,
+            0,
+            0,
+          );
+        const qp = await pngIcc(await oxi(quant(img, NS[r.q]), 2), meta.icc);
+        return qp.length < li.length ? {u8: qp, ext: 'png'} : {u8: li, ext: 'png', identical: !resized};
+      }
       const r = await search(
         0,
         NS.length - 1,

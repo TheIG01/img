@@ -157,4 +157,14 @@ async function search(lo, hi, enc, goal, g, st, cap = 0, floor = lo) {
   return {u8: (await get(q)).u8, q};
 }
 
-export {search, Q, setTH};
+// Образец для быстрого подбора параметров: полосы большой картинки, сложенные в одну (null — картинка небольшая).
+const sampleOf = img => {
+  const W = img.width,
+    ys = stripsOf(W, img.height);
+  if (!ys) return null;
+  const o = new ImageData(W, ys.length * SH);
+  ys.forEach((y, i) => o.data.set(img.data.subarray(y * W * 4, (y + SH) * W * 4), i * SH * W * 4));
+  return o;
+};
+
+export {search, Q, setTH, sampleOf};

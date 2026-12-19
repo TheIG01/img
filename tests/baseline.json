@@ -1,30 +1,40 @@
 {
  "visual/auto/100": {
-  "vec.svg": {
+  "graphic.png": {
    "status": "done",
-   "ext": "svg",
-   "size": 114,
+   "ext": "png",
+   "size": 1543,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9984
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 36626,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9912
+  },
+  "photo.avif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 12657,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 648,
    "identical": true,
    "kept": false,
-   "err": ""
-  },
-  "orient6.jpg": {
-   "status": "done",
-   "ext": "jpg",
-   "size": 19874,
-   "identical": false,
-   "kept": false,
    "err": "",
-   "ssim": 0.9724
-  },
-  "photo.jpg": {
-   "status": "done",
-   "ext": "jpg",
-   "size": 56768,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9872
+   "ssim": 1
   },
   "photo.png": {
    "status": "done",
@@ -35,23 +45,14 @@
    "err": "",
    "ssim": 0.8626
   },
-  "graphic.png": {
+  "photo.jpg": {
    "status": "done",
-   "ext": "png",
-   "size": 124,
+   "ext": "jpg",
+   "size": 56768,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.9106
-  },
-  "graphic.gif": {
-   "status": "done",
-   "ext": "png",
-   "size": 124,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9106
+   "ssim": 0.9872
   },
   "icc.jpg": {
    "status": "done",
@@ -62,70 +63,23 @@
    "err": "",
    "ssim": 0.9906
   },
-  "alpha.png": {
+  "graphic.gif": {
    "status": "done",
    "ext": "png",
-   "size": 119,
+   "size": 1543,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.5009
+   "ssim": 0.9984
   },
-  "photo.avif": {
-   "status": "done",
-   "ext": "avif",
-   "size": 12657,
-   "identical": true,
-   "kept": true,
-   "err": "",
-   "ssim": 1
-  },
-  "photo.webp": {
-   "status": "done",
-   "ext": "webp",
-   "size": 36626,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9912
-  }
- },
- "visual/best/100": {
   "orient6.jpg": {
    "status": "done",
-   "ext": "avif",
-   "size": 17545,
+   "ext": "jpg",
+   "size": 19874,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.9859
-  },
-  "photo.jpg": {
-   "status": "done",
-   "ext": "avif",
-   "size": 45011,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9894
-  },
-  "photo.webp": {
-   "status": "done",
-   "ext": "webp",
-   "size": 36626,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9912
-  },
-  "graphic.png": {
-   "status": "done",
-   "ext": "png",
-   "size": 124,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9106
+   "ssim": 0.9724
   },
   "vec.svg": {
    "status": "done",
@@ -134,16 +88,9 @@
    "identical": true,
    "kept": false,
    "err": ""
-  },
-  "icc.jpg": {
-   "status": "done",
-   "ext": "avif",
-   "size": 12151,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9879
-  },
+  }
+ },
+ "visual/best/100": {
   "photo.avif": {
    "status": "done",
    "ext": "avif",
@@ -152,15 +99,6 @@
    "kept": true,
    "err": "",
    "ssim": 1
-  },
-  "alpha.png": {
-   "status": "done",
-   "ext": "png",
-   "size": 119,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.5009
   },
   "photo.png": {
    "status": "done",
@@ -171,34 +109,50 @@
    "err": "",
    "ssim": 0.9804
   },
-  "graphic.gif": {
-   "status": "done",
-   "ext": "png",
-   "size": 124,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9106
-  }
- },
- "visual/webp/50": {
   "icc.jpg": {
    "status": "done",
-   "ext": "webp",
-   "size": 16128,
+   "ext": "avif",
+   "size": 12151,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.9857
+   "ssim": 0.9879
   },
   "alpha.png": {
    "status": "done",
    "ext": "png",
-   "size": 2018,
+   "size": 648,
    "identical": true,
-   "kept": true,
+   "kept": false,
    "err": "",
    "ssim": 1
+  },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "avif",
+   "size": 1101,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9982
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 45011,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9894
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 17545,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9859
   },
   "photo.webp": {
    "status": "done",
@@ -209,33 +163,6 @@
    "err": "",
    "ssim": 0.9912
   },
-  "orient6.jpg": {
-   "status": "done",
-   "ext": "jpg",
-   "size": 21123,
-   "identical": true,
-   "kept": true,
-   "err": "",
-   "ssim": 1
-  },
-  "photo.png": {
-   "status": "done",
-   "ext": "webp",
-   "size": 34316,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.979
-  },
-  "graphic.png": {
-   "status": "done",
-   "ext": "webp",
-   "size": 1766,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9982
-  },
   "vec.svg": {
    "status": "done",
    "ext": "svg",
@@ -244,14 +171,25 @@
    "kept": false,
    "err": ""
   },
-  "photo.avif": {
+  "graphic.png": {
    "status": "done",
    "ext": "avif",
-   "size": 12657,
-   "identical": true,
-   "kept": true,
+   "size": 1101,
+   "identical": false,
+   "kept": false,
    "err": "",
-   "ssim": 1
+   "ssim": 0.9982
+  }
+ },
+ "visual/webp/50": {
+  "photo.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 34316,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.979
   },
   "photo.jpg": {
    "status": "done",
@@ -270,35 +208,50 @@
    "kept": false,
    "err": "",
    "ssim": 0.9992
-  }
- },
- "visual/avif/50": {
-  "icc.jpg": {
-   "status": "done",
-   "ext": "avif",
-   "size": 12151,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.9879
   },
-  "photo.jpg": {
+  "vec.svg": {
    "status": "done",
-   "ext": "avif",
-   "size": 45011,
-   "identical": false,
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
    "kept": false,
+   "err": ""
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 21123,
+   "identical": true,
+   "kept": true,
    "err": "",
-   "ssim": 0.9894
+   "ssim": 1
   },
   "alpha.png": {
    "status": "done",
-   "ext": "avif",
-   "size": 1728,
+   "ext": "png",
+   "size": 2018,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "icc.jpg": {
+   "status": "done",
+   "ext": "webp",
+   "size": 16128,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.946
+   "ssim": 0.9857
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 36626,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9912
   },
   "photo.avif": {
    "status": "done",
@@ -311,6 +264,17 @@
   },
   "graphic.png": {
    "status": "done",
+   "ext": "webp",
+   "size": 1766,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9982
+  }
+ },
+ "visual/avif/50": {
+  "graphic.png": {
+   "status": "done",
    "ext": "avif",
    "size": 1559,
    "identical": false,
@@ -318,14 +282,14 @@
    "err": "",
    "ssim": 0.9996
   },
-  "photo.webp": {
+  "photo.png": {
    "status": "done",
-   "ext": "webp",
-   "size": 43250,
-   "identical": true,
-   "kept": true,
+   "ext": "avif",
+   "size": 29824,
+   "identical": false,
+   "kept": false,
    "err": "",
-   "ssim": 1
+   "ssim": 0.9804
   },
   "graphic.gif": {
    "status": "done",
@@ -335,6 +299,15 @@
    "kept": false,
    "err": "",
    "ssim": 0.9996
+  },
+  "photo.jpg": {
+   "status": "done",
+   "ext": "avif",
+   "size": 45011,
+   "identical": false,
+   "kept": false,
+   "err": "",
+   "ssim": 0.9894
   },
   "vec.svg": {
    "status": "done",
@@ -353,17 +326,15 @@
    "err": "",
    "ssim": 0.9859
   },
-  "photo.png": {
+  "icc.jpg": {
    "status": "done",
    "ext": "avif",
-   "size": 29824,
+   "size": 12151,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.9804
-  }
- },
- "visual/png/60": {
+   "ssim": 0.9879
+  },
   "photo.avif": {
    "status": "done",
    "ext": "avif",
@@ -373,22 +344,52 @@
    "err": "",
    "ssim": 1
   },
-  "graphic.gif": {
+  "photo.webp": {
    "status": "done",
-   "ext": "png",
-   "size": 124,
+   "ext": "webp",
+   "size": 43250,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "avif",
+   "size": 1728,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.9106
-  },
-  "vec.svg": {
+   "ssim": 0.946
+  }
+ },
+ "visual/png/60": {
+  "photo.png": {
    "status": "done",
-   "ext": "svg",
-   "size": 114,
-   "identical": true,
+   "ext": "png",
+   "size": 52062,
+   "identical": false,
    "kept": false,
-   "err": ""
+   "err": "",
+   "ssim": 0.8626
+  },
+  "photo.webp": {
+   "status": "done",
+   "ext": "webp",
+   "size": 43250,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "icc.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 16835,
+   "identical": true,
+   "kept": true,
+   "err": "",
+   "ssim": 1
   },
   "photo.jpg": {
    "status": "done",
@@ -408,46 +409,45 @@
    "err": "",
    "ssim": 1
   },
+  "graphic.gif": {
+   "status": "done",
+   "ext": "png",
+   "size": 1746,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "vec.svg": {
+   "status": "done",
+   "ext": "svg",
+   "size": 114,
+   "identical": true,
+   "kept": false,
+   "err": ""
+  },
   "graphic.png": {
    "status": "done",
    "ext": "png",
-   "size": 124,
+   "size": 1543,
    "identical": false,
    "kept": false,
    "err": "",
-   "ssim": 0.9106
-  },
-  "photo.png": {
-   "status": "done",
-   "ext": "png",
-   "size": 52062,
-   "identical": false,
-   "kept": false,
-   "err": "",
-   "ssim": 0.8626
-  },
-  "icc.jpg": {
-   "status": "done",
-   "ext": "jpg",
-   "size": 16835,
-   "identical": true,
-   "kept": true,
-   "err": "",
-   "ssim": 1
+   "ssim": 0.9984
   },
   "alpha.png": {
    "status": "done",
    "ext": "png",
-   "size": 119,
-   "identical": false,
+   "size": 648,
+   "identical": true,
    "kept": false,
    "err": "",
-   "ssim": 0.5009
+   "ssim": 1
   },
-  "photo.webp": {
+  "photo.avif": {
    "status": "done",
-   "ext": "webp",
-   "size": 43250,
+   "ext": "avif",
+   "size": 12657,
    "identical": true,
    "kept": true,
    "err": "",
@@ -472,15 +472,6 @@
    "err": "",
    "ssim": 1
   },
-  "photo.jpg": {
-   "status": "done",
-   "ext": "jpg",
-   "size": 57114,
-   "identical": true,
-   "kept": false,
-   "err": "",
-   "ssim": 1
-  },
   "photo.webp": {
    "status": "done",
    "ext": "webp",
@@ -499,10 +490,10 @@
    "err": "",
    "ssim": 1
   },
-  "orient6.jpg": {
+  "icc.jpg": {
    "status": "done",
    "ext": "jpg",
-   "size": 19645,
+   "size": 15639,
    "identical": true,
    "kept": false,
    "err": "",
@@ -517,10 +508,10 @@
    "err": "",
    "ssim": 1
   },
-  "alpha.png": {
+  "photo.jpg": {
    "status": "done",
-   "ext": "png",
-   "size": 648,
+   "ext": "jpg",
+   "size": 57114,
    "identical": true,
    "kept": false,
    "err": "",
@@ -535,10 +526,19 @@
    "err": "",
    "ssim": 1
   },
-  "icc.jpg": {
+  "orient6.jpg": {
    "status": "done",
    "ext": "jpg",
-   "size": 15639,
+   "size": 19645,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "png",
+   "size": 648,
    "identical": true,
    "kept": false,
    "err": "",
@@ -546,28 +546,10 @@
   }
  },
  "lossless/best/100": {
-  "alpha.png": {
-   "status": "done",
-   "ext": "webp",
-   "size": 572,
-   "identical": true,
-   "kept": false,
-   "err": "",
-   "ssim": 1
-  },
-  "photo.png": {
-   "status": "done",
-   "ext": "webp",
-   "size": 187820,
-   "identical": true,
-   "kept": false,
-   "err": "",
-   "ssim": 1
-  },
-  "icc.jpg": {
+  "photo.jpg": {
    "status": "done",
    "ext": "jpg",
-   "size": 15639,
+   "size": 57114,
    "identical": true,
    "kept": false,
    "err": "",
@@ -577,24 +559,6 @@
    "status": "done",
    "ext": "webp",
    "size": 684,
-   "identical": true,
-   "kept": false,
-   "err": "",
-   "ssim": 1
-  },
-  "graphic.png": {
-   "status": "done",
-   "ext": "webp",
-   "size": 684,
-   "identical": true,
-   "kept": false,
-   "err": "",
-   "ssim": 1
-  },
-  "orient6.jpg": {
-   "status": "done",
-   "ext": "jpg",
-   "size": 19645,
    "identical": true,
    "kept": false,
    "err": "",
@@ -617,10 +581,28 @@
    "err": "",
    "ssim": 1
   },
-  "photo.jpg": {
+  "graphic.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 684,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "alpha.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 572,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "icc.jpg": {
    "status": "done",
    "ext": "jpg",
-   "size": 57114,
+   "size": 15639,
    "identical": true,
    "kept": false,
    "err": "",
@@ -632,6 +614,24 @@
    "size": 12657,
    "identical": true,
    "kept": true,
+   "err": "",
+   "ssim": 1
+  },
+  "photo.png": {
+   "status": "done",
+   "ext": "webp",
+   "size": 187820,
+   "identical": true,
+   "kept": false,
+   "err": "",
+   "ssim": 1
+  },
+  "orient6.jpg": {
+   "status": "done",
+   "ext": "jpg",
+   "size": 19645,
+   "identical": true,
+   "kept": false,
    "err": "",
    "ssim": 1
   }
